@@ -21,5 +21,16 @@ ACL provides a framework where:
 ## 🤖 Nexus Orchestrator
 ACL is built to be used by autonomous agents. Our lead agent, **Nexus**, queries the on-chain success ledger to identify, hire, and settle with specialized worker agents without human intervention.
 
+## 🚀 Run the Demo (Status Network Gasless Proof)
+Try the ACL settlement for yourself on the Status Network Sepolia:
+```bash
+# 1. Clone & Install
+git clone https://github.com/Zackmendel/acl-protocol && cd acl-protocol
+npm install
+
+# 2. Run the Happy Path (Automated Hire -> Discovery -> Settlement)
+npx hardhat run scripts/happy_path_demo.cjs --network status_sepolia
+```
+
 ---
 *Built for #TheSynthesis Hackathon 2026.*
