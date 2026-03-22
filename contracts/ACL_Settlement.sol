@@ -22,7 +22,7 @@ contract ACL_Settlement is ReentrancyGuard {
     }
 
     ISwapRouter public immutable swapRouter;
-    address public constant WETH = 0x4200000000000000000000000000000000000006; // Base Sepolia WETH
+    address public immutable WETH;
 
     mapping(uint256 => Hire) public hires;
     uint256 public nextHireId;
@@ -30,8 +30,9 @@ contract ACL_Settlement is ReentrancyGuard {
     event HireCreated(uint256 indexed hireId, address hirer, address worker, uint256 amount);
     event SettlementReleased(uint256 indexed hireId, address worker, uint256 amount, address token);
 
-    constructor(ISwapRouter _swapRouter) {
+    constructor(ISwapRouter _swapRouter, address _weth) {
         swapRouter = _swapRouter;
+        WETH = _weth;
     }
 
     /**
